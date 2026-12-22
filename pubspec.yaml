@@ -1,0 +1,55 @@
+name: indian_money_calculator
+description: Loan, investment, savings, tax and GST calculators for India. Works offline.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State, navigation and saved preferences
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  shared_preferences: ^2.5.6
+  # Exact money arithmetic and Indian number formats
+  decimal: ^3.2.7
+  intl: ^0.20.3
+  # Icons used inside Flutter's own iPhone-style parts
+  cupertino_icons: ^1.0.8
+  # Charts
+  fl_chart: ^1.3.2
+  # History database
+  sqflite: ^2.4.8
+  path: ^1.9.1
+  # Sharing, PDF and printing
+  pdf: ^3.14.0
+  printing: ^6.0.0
+  share_plus: ^13.3.1
+  # Ads (dashboard and history only)
+  google_mobile_ads: ^9.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.8
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: AnekLatin
+      fonts:
+        - asset: assets/fonts/AnekLatin-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/AnekLatin-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AnekLatin-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/AnekLatin-Bold.ttf
+          weight: 700
