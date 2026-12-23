@@ -5,11 +5,11 @@ Every calculator works offline. No account and no server.
 
 ## Status
 
-Version 1.0.0. Tests, release builds and the iPhone simulator pass. On the Android emulator the test app closed while starting; the cause isn't known yet.
+Version 1.0.0. Tests, release builds and the iPhone simulator pass. A crash at launch in the Android release build is fixed in code and still has to be checked on a device.
 
 ## Run
 
-The `android` and `ios` folders aren't in the repo yet. `verify.command` recreates them on a Mac with Flutter 3.47.9.
+Needs Flutter 3.47.9.
 
 ```sh
 flutter pub get

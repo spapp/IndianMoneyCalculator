@@ -60,6 +60,17 @@ fi
 EMULATOR=$(adb devices 2>/dev/null | grep -m1 -oE '^emulator-[0-9]+')
 if [[ -n $EMULATOR ]]; then
   run flutter test integration_test -d $EMULATOR
+  # Only release builds are shrunk, so only they can break this way.
+  APP=com.satyajit.indian_money_calculator
+  run adb -s $EMULATOR install -r build/app/outputs/flutter-apk/app-release.apk
+  run adb -s $EMULATOR shell am start -W -n $APP/.MainActivity
+  sleep 8
+  adb -s $EMULATOR exec-out screencap -p > .backup/shots/android-release.png
+  if [[ -z $(adb -s $EMULATOR shell pidof $APP) ]]; then
+    adb -s $EMULATOR logcat -d -b crash -t 60 >> $LOG 2>&1
+    echo "== FAILED: the Android release build closed at launch" | tee -a $LOG; exit 1
+  fi
+  echo "== The Android release build opens and stays open" | tee -a $LOG
 else
   echo "== No Android emulator is open: skipped the Android on-device test" | tee -a $LOG
 fi

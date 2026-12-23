@@ -67,6 +67,9 @@ for folder, parent in (("values-v31", "Light"), ("values-night-v31", "Black")):
 </resources>
 ''')
 
+# Flutter adds this file to every release build.
+copy(NATIVE / "proguard-rules.pro", app / "proguard-rules.pro")
+
 gradle = app / "build.gradle.kts"
 text = gradle.read_text()
 if "key.properties" not in text:
